@@ -37,14 +37,14 @@ app.register_blueprint(user_bp, url_prefix='/api/user')
 @app.route('/api/admin/seed', methods=['POST'])
 def seed():
     try:
-        crimes, suspects, victims, evidence = seed_database()
+        counts = seed_database()
         # After seeding, run ML generation
         from ml.anomaly import generate_anomalies
         from ml.hotspot import generate_forecast
         db = next(get_db())
         generate_anomalies(db)
         generate_forecast(db)
-        return jsonify({"message": "Database seeded and ML data generated successfully", "records": {"crimes": crimes, "suspects": suspects, "victims": victims, "evidence": evidence}}), 200
+        return jsonify({"message": "Database seeded and ML data generated successfully", "records": counts}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 

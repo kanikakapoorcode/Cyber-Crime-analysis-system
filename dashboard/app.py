@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import streamlit as st
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-DB_PATH = os.path.join(os.path.dirname(BASE_DIR), "backend", "app.db")
+DB_PATH = os.path.join(os.path.dirname(BASE_DIR), "backend", "cybercrime.db")
 
 st.set_page_config(page_title="Cybercrime Dashboard", layout="wide")
 st.title("Cybercrime Analytics Dashboard")

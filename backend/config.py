@@ -2,7 +2,7 @@
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASE_URL = "postgresql+psycopg2://postgres:root@localhost:5432/cybercrime"
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///cybercrime.db")
 
 # Simple secret key for JWT (demo only).
 JWT_SECRET = os.getenv("JWT_SECRET", "super-secret-demo-key")
